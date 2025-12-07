@@ -1,5 +1,6 @@
 package org.r1zhok.app.kursova_backend.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 
 import java.util.ArrayList;
@@ -19,7 +20,8 @@ public class Contractor {
     private String email;
     private String address;
 
-    @OneToMany(mappedBy = "contractor", cascade = CascadeType.ALL)
+    @JsonIgnore
+    @OneToMany(mappedBy = "contractor", cascade = CascadeType.ALL, fetch = FetchType.EAGER)
     private List<Invoice> invoices = new ArrayList<>();
 
     public Contractor() {}

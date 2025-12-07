@@ -17,9 +17,6 @@ public class SupplierService {
     @Autowired
     private SupplierRepository supplierRepository;
 
-    /**
-     * Створення нового постачальника.
-     */
     @Transactional
     public Supplier createSupplier(SupplierCreateDTO dto) {
         Supplier supplier = new Supplier();
@@ -31,24 +28,18 @@ public class SupplierService {
         return supplierRepository.save(supplier);
     }
 
-    /**
-     * Отримання всіх постачальників.
-     */
+
     public List<Supplier> getAllSuppliers() {
         return supplierRepository.findAll();
     }
 
-    /**
-     * Отримання постачальника за ID.
-     */
+
     public Supplier getSupplierById(Long id) {
         return supplierRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Постачальника з ID " + id + " не знайдено"));
     }
 
-    /**
-     * Оновлення існуючого постачальника.
-     */
+
     @Transactional
     public Supplier updateSupplier(Long id, SupplierUpdateDTO dto) {
         Supplier supplier = getSupplierById(id);
@@ -69,12 +60,7 @@ public class SupplierService {
         return supplierRepository.save(supplier);
     }
 
-    /**
-     * Видалення постачальника.
-     * Оскільки в сутності Supplier є `CascadeType.ALL` на `products`,
-     * видалення постачальника може призвести до видалення пов'язаних продуктів,
-     * якщо ви не хочете цього, змініть `CascadeType` або додайте додаткову логіку.
-     */
+
     @Transactional
     public void deleteSupplier(Long id) {
         Supplier supplier = getSupplierById(id);

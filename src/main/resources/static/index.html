@@ -10,15 +10,19 @@
         .sidebar {
             background-color: #1E3A8A; /* Primary Dark Blue */
         }
+
         .text-accent {
             color: #10B981; /* Accent Green */
         }
+
         .bg-accent-light {
             background-color: #D1FAE5;
         }
+
         .bg-low-stock {
             background-color: #FEF3C7; /* Light Yellow for low stock warning */
         }
+
         .active-link {
             background-color: #254F9D; /* Slightly lighter shade for active link */
             border-left: 4px solid #10B981;
@@ -28,64 +32,118 @@
 
 <body class="bg-gray-50 flex min-h-screen">
 
-    <div id="auth-screen" class="fixed inset-0 bg-gray-900 bg-opacity-95 z-50 flex items-center justify-center">
-        <div class="w-full max-w-md p-8 space-y-6 bg-white shadow-2xl rounded-xl">
-            <div class="text-center">
-                <h2 class="text-3xl font-bold text-gray-900">📦 Warehouse Hub Вхід</h2>
-            </div>
-
-            <div class="flex border rounded-lg overflow-hidden">
-                <button id="show-login-btn" class="flex-1 py-2 font-medium text-white bg-blue-800 hover:bg-blue-700 transition duration-150">Вхід</button>
-                <button id="show-register-btn" class="flex-1 py-2 font-medium text-gray-700 bg-gray-200 hover:bg-gray-300 transition duration-150">Реєстрація</button>
-            </div>
-
-            <form id="login-form" class="space-y-4" onsubmit="handleLogin(event)">
-                <input type="email" id="login-email" name="email" required class="w-full p-2 border rounded" placeholder="Email (Логін)">
-                <input type="password" id="login-password" name="password" required class="w-full p-2 border rounded" placeholder="Пароль">
-                <button type="submit" class="w-full py-2 px-4 rounded-md text-sm font-medium text-white bg-blue-800 hover:bg-blue-700">
-                    Увійти
-                </button>
-            </form>
-
-            <form id="register-form" class="space-y-4 hidden" onsubmit="handleRegister(event)">
-                <input type="text" id="reg-username" name="username" required class="w-full p-2 border rounded" placeholder="Ім'я користувача">
-                <input type="email" id="reg-email" name="email" required class="w-full p-2 border rounded" placeholder="Email (Логін)">
-                <input type="password" id="reg-password" name="password" required class="w-full p-2 border rounded" placeholder="Пароль">
-                <button type="submit" class="w-full py-2 px-4 rounded-md text-sm font-medium text-white bg-accent hover:bg-green-600">
-                    Зареєструватися
-                </button>
-            </form>
-
-            <p id="auth-message" class="text-center text-sm text-gray-600"></p>
+<div id="auth-screen" class="fixed inset-0 bg-gray-900 bg-opacity-95 z-50 flex items-center justify-center">
+    <div class="w-full max-w-md p-8 space-y-6 bg-white shadow-2xl rounded-xl">
+        <div class="text-center">
+            <h2 class="text-3xl font-bold text-gray-900">📦 Warehouse Hub Вхід</h2>
         </div>
+
+        <div class="flex border rounded-lg overflow-hidden">
+            <button id="show-login-btn"
+                    class="flex-1 py-2 font-medium text-white bg-blue-800 hover:bg-blue-700 transition duration-150">
+                Вхід
+            </button>
+            <button id="show-register-btn"
+                    class="flex-1 py-2 font-medium text-gray-700 bg-gray-200 hover:bg-gray-300 transition duration-150">
+                Реєстрація
+            </button>
+        </div>
+
+        <form id="login-form" class="space-y-4" onsubmit="handleLogin(event)">
+            <input type="email" id="login-email" name="email" required class="w-full p-2 border rounded"
+                   placeholder="Email (Логін)">
+            <input type="password" id="login-password" name="password" required class="w-full p-2 border rounded"
+                   placeholder="Пароль">
+            <button type="submit"
+                    class="w-full py-2 px-4 rounded-md text-sm font-medium text-white bg-blue-800 hover:bg-blue-700">
+                Увійти
+            </button>
+        </form>
+
+        <form id="register-form" class="space-y-4 hidden" onsubmit="handleRegister(event)">
+            <input type="text" id="reg-username" name="username" required class="w-full p-2 border rounded"
+                   placeholder="Ім'я користувача">
+            <input type="email" id="reg-email" name="email" required class="w-full p-2 border rounded"
+                   placeholder="Email (Логін)">
+            <input type="password" id="reg-password" name="password" required class="w-full p-2 border rounded"
+                   placeholder="Пароль">
+            <button type="submit"
+                    class="w-full py-2 px-4 rounded-md text-sm font-medium text-white bg-accent hover:bg-green-600">
+                Зареєструватися
+            </button>
+        </form>
+
+        <p id="auth-message" class="text-center text-sm text-gray-600"></p>
     </div>
+</div>
 
 <aside class="sidebar w-64 space-y-6 py-7 px-2 absolute inset-y-0 left-0 transform -translate-x-full md:relative md:translate-x-0 transition duration-200 ease-in-out">
     <div class="text-white text-2xl font-bold ml-4">📦 Warehouse Hub</div>
 
     <nav id="nav-menu">
-        <a href="#products" class="nav-link block py-2.5 px-4 rounded transition duration-200 text-white hover:bg-[#254F9D] flex items-center active-link" data-section="products">
-            <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h3"></path></svg>
+        <a href="#products"
+           class="nav-link block py-2.5 px-4 rounded transition duration-200 text-white hover:bg-[#254F9D] flex items-center active-link"
+           data-section="products">
+            <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h3"></path>
+            </svg>
             Товари
         </a>
-        <a href="#movements" class="nav-link block py-2.5 px-4 rounded transition duration-200 text-white hover:bg-[#254F9D] flex items-center" data-section="movements">
-            <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+        <a href="#movements"
+           class="nav-link block py-2.5 px-4 rounded transition duration-200 text-white hover:bg-[#254F9D] flex items-center"
+           data-section="movements">
+            <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path>
+            </svg>
             Рух
         </a>
-        <a href="#invoices" class="nav-link block py-2.5 px-4 rounded transition duration-200 text-white hover:bg-[#254F9D] flex items-center" data-section="invoices">
-            <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"></path></svg>
+        <a href="#invoices"
+           class="nav-link block py-2.5 px-4 rounded transition duration-200 text-white hover:bg-[#254F9D] flex items-center"
+           data-section="invoices">
+            <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"></path>
+            </svg>
             Накладні
         </a>
-        <a href="#reports" class="nav-link block py-2.5 px-4 rounded transition duration-200 text-white hover:bg-[#254F9D] flex items-center" data-section="reports">
-            <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.488 9H15V3.512A9.025 9.025 0 0120.488 9z"></path></svg>
+        <a href="#reports"
+           class="nav-link block py-2.5 px-4 rounded transition duration-200 text-white hover:bg-[#254F9D] flex items-center"
+           data-section="reports">
+            <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z"></path>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M20.488 9H15V3.512A9.025 9.025 0 0120.488 9z"></path>
+            </svg>
             Звіти
         </a>
-        <a href="#suppliers" class="nav-link block py-2.5 px-4 rounded transition duration-200 text-white hover:bg-[#254F9D] flex items-center" data-section="suppliers">
-            <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+        <a href="#suppliers"
+           class="nav-link block py-2.5 px-4 rounded transition duration-200 text-white hover:bg-[#254F9D] flex items-center"
+           data-section="suppliers">
+            <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+            </svg>
             Постачальники
         </a>
-        <a href="#notifications" class="nav-link block py-2.5 px-4 rounded transition duration-200 text-white hover:bg-[#254F9D] flex items-center" data-section="notifications">
-            <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"></path></svg>
+        <a href="#contractors"
+           class="nav-link block py-2.5 px-4 rounded transition duration-200 text-white hover:bg-[#254F9D] flex items-center"
+           data-section="contractors">
+            <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+            </svg>
+            Контрагенти
+        </a>
+        <a href="#notifications"
+           class="nav-link block py-2.5 px-4 rounded transition duration-200 text-white hover:bg-[#254F9D] flex items-center"
+           data-section="notifications">
+            <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"></path>
+            </svg>
             Сповіщення
         </a>
     </nav>
@@ -94,9 +152,14 @@
 <div class="flex-1 flex flex-col">
     <header class="bg-white shadow p-4 flex justify-between items-center sticky top-0 z-10">
         <h1 id="page-title" class="text-xl font-semibold text-gray-800">Товари</h1>
-        <button id="notification-button" class="relative p-2 rounded-full hover:bg-gray-100 transition duration-150" onclick="showNotifications()">
-            <svg class="w-6 h-6 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"></path></svg>
-            <span id="unread-count" class="absolute top-0 right-0 inline-flex items-center justify-center px-2 py-1 text-xs font-bold leading-none text-red-100 transform translate-x-1/2 -translate-y-1/2 bg-red-600 rounded-full">0</span>
+        <button id="notification-button" class="relative p-2 rounded-full hover:bg-gray-100 transition duration-150"
+                onclick="showNotifications()">
+            <svg class="w-6 h-6 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"></path>
+            </svg>
+            <span id="unread-count"
+                  class="absolute top-0 right-0 inline-flex items-center justify-center px-2 py-1 text-xs font-bold leading-none text-red-100 transform translate-x-1/2 -translate-y-1/2 bg-red-600 rounded-full">0</span>
         </button>
     </header>
 
@@ -105,13 +168,23 @@
             <div class="flex justify-between items-center mb-4">
                 <button onclick="openModal('createProductModal')"
                         class="bg-blue-800 text-white py-2 px-4 rounded hover:bg-accent transition duration-200 flex items-center">
-                    <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path></svg>
+                    <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                              d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
+                    </svg>
                     Створити Товар
                 </button>
                 <div class="flex space-x-4">
-                    <input type="text" id="article-search" placeholder="Пошук за артикулом..." class="p-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500">
-                    <button onclick="searchProductByArticle()" class="bg-blue-600 text-white py-2 px-4 rounded hover:bg-blue-700 transition duration-200">Знайти</button>
-                    <button onclick="loadProducts(true)" class="bg-yellow-600 text-white py-2 px-4 rounded hover:bg-yellow-700 transition duration-200">Низький Запас</button>
+                    <input type="text" id="article-search" placeholder="Пошук за артикулом..."
+                           class="p-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    <button onclick="searchProductByArticle()"
+                            class="bg-blue-600 text-white py-2 px-4 rounded hover:bg-blue-700 transition duration-200">
+                        Знайти
+                    </button>
+                    <button onclick="loadProducts(true)"
+                            class="bg-yellow-600 text-white py-2 px-4 rounded hover:bg-yellow-700 transition duration-200">
+                        Низький Запас
+                    </button>
                 </div>
             </div>
 
@@ -120,15 +193,26 @@
                 <table class="min-w-full divide-y divide-gray-200">
                     <thead class="bg-gray-50">
                     <tr>
-                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Назва</th>
-                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Артикул</th>
-                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Кількість</th>
-                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Мін. Запас</th>
-                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Дії</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                            Назва
+                        </th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                            Артикул
+                        </th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                            Кількість
+                        </th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Мін.
+                            Запас
+                        </th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Дії
+                        </th>
                     </tr>
                     </thead>
                     <tbody id="products-list" class="bg-white divide-y divide-gray-200">
-                    <tr><td colspan="5" class="p-4 text-center text-gray-500">Завантаження товарів...</td></tr>
+                    <tr>
+                        <td colspan="5" class="p-4 text-center text-gray-500">Завантаження товарів...</td>
+                    </tr>
                     </tbody>
                 </table>
             </div>
@@ -136,13 +220,25 @@
 
         <div id="movements-section" class="content-section hidden">
             <div class="flex space-x-4 mb-4">
-                <button onclick="openMovementModal('arrival')" class="bg-accent text-white py-2 px-4 rounded hover:bg-green-600 transition duration-200">➕ Надходження</button>
-                <button onclick="openMovementModal('shipment')" class="bg-blue-600 text-white py-2 px-4 rounded hover:bg-blue-700 transition duration-200">➖ Відвантаження</button>
-                <button onclick="openMovementModal('writeoff')" class="bg-orange-600 text-white py-2 px-4 rounded hover:bg-orange-700 transition duration-200">❌ Списання</button>
+                <button onclick="openMovementModal('arrival')"
+                        class="bg-accent text-white py-2 px-4 rounded hover:bg-green-600 transition duration-200">➕
+                    Надходження
+                </button>
+                <button onclick="openMovementModal('shipment')"
+                        class="bg-blue-600 text-white py-2 px-4 rounded hover:bg-blue-700 transition duration-200">➖
+                    Відвантаження
+                </button>
+                <button onclick="openMovementModal('writeoff')"
+                        class="bg-orange-600 text-white py-2 px-4 rounded hover:bg-orange-700 transition duration-200">❌
+                    Списання
+                </button>
                 <div class="flex ml-auto space-x-2">
                     <input type="datetime-local" id="movement-start-date" class="p-2 border border-gray-300 rounded">
                     <input type="datetime-local" id="movement-end-date" class="p-2 border border-gray-300 rounded">
-                    <button onclick="loadMovementsByDateRange()" class="bg-gray-600 text-white py-2 px-4 rounded hover:bg-gray-700 transition duration-200">Фільтр</button>
+                    <button onclick="loadMovementsByDateRange()"
+                            class="bg-gray-600 text-white py-2 px-4 rounded hover:bg-gray-700 transition duration-200">
+                        Фільтр
+                    </button>
                 </div>
             </div>
             <div class="bg-white shadow-lg rounded-lg p-4">
@@ -150,22 +246,34 @@
                 <table class="min-w-full divide-y divide-gray-200">
                     <thead class="bg-gray-50">
                     <tr>
-                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Дата</th>
-                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Тип</th>
-                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Продукт ID</th>
-                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Кількість</th>
-                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Опис</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                            Дата
+                        </th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Тип
+                        </th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                            Продукт ID
+                        </th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                            Кількість
+                        </th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                            Опис
+                        </th>
                     </tr>
                     </thead>
-                    <tbody id="movements-list" class="bg-white divide-y divide-gray-200">
-                    <tr><td colspan="5" class="p-4 text-center text-gray-500">Оберіть період або завантажте дані...</td></tr>
+                    <tbody id="movement-table-body" class="bg-white divide-y divide-gray-200">
+                    <tr>
+                        <td colspan="5" class="p-4 text-center text-gray-500">Оберіть період або завантажте дані...</td>
+                    </tr>
                     </tbody>
                 </table>
             </div>
         </div>
 
         <div id="invoices-section" class="content-section hidden">
-            <button onclick="openModal('shipmentRequestModal')" class="bg-blue-600 text-white py-2 px-4 rounded hover:bg-blue-700 transition duration-200 mb-4">
+            <button onclick="openModal('shipmentRequestModal')"
+                    class="bg-blue-600 text-white py-2 px-4 rounded hover:bg-blue-700 transition duration-200 mb-4">
                 Провести Комплексне Відвантаження (Invoice)
             </button>
             <div class="bg-white shadow-lg rounded-lg p-4">
@@ -173,15 +281,25 @@
                 <table class="min-w-full divide-y divide-gray-200">
                     <thead class="bg-gray-50">
                     <tr>
-                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">ID</th>
-                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Дата</th>
-                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Контрагент ID</th>
-                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Статус</th>
-                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Дії</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">ID
+                        </th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                            Дата
+                        </th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                            Контрагент ID
+                        </th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                            Статус
+                        </th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Дії
+                        </th>
                     </tr>
                     </thead>
                     <tbody id="invoices-list" class="bg-white divide-y divide-gray-200">
-                    <tr><td colspan="5" class="p-4 text-center text-gray-500">Завантаження накладних...</td></tr>
+                    <tr>
+                        <td colspan="5" class="p-4 text-center text-gray-500">Завантаження накладних...</td>
+                    </tr>
                     </tbody>
                 </table>
             </div>
@@ -189,14 +307,68 @@
 
         <div id="reports-section" class="content-section hidden">
             <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
-                <button onclick="loadReport('warehouse-status')" class="bg-gray-700 text-white p-4 rounded-lg hover:bg-gray-800 transition duration-200">Склад (Status)</button>
-                <button onclick="loadReport('financial-summary')" class="bg-gray-700 text-white p-4 rounded-lg hover:bg-gray-800 transition duration-200">Фінансовий (Summary)</button>
-                <button onclick="loadReport('full-warehouse')" class="bg-blue-600 text-white p-4 rounded-lg hover:bg-blue-700 transition duration-200">Повний Склад (Facade)</button>
-                <button onclick="openModal('reportGeneratorModal')" class="bg-accent text-white p-4 rounded-lg hover:bg-green-600 transition duration-200">Універсальний Звіт (Builder)</button>
+                <button onclick="loadReport('warehouse-status')"
+                        class="bg-gray-700 text-white p-4 rounded-lg hover:bg-gray-800 transition duration-200">Склад
+                    (Status)
+                </button>
+                <button onclick="loadReport('financial-summary')"
+                        class="bg-gray-700 text-white p-4 rounded-lg hover:bg-gray-800 transition duration-200">
+                    Фінансовий (Summary)
+                </button>
+                <button onclick="loadReport('full-warehouse')"
+                        class="bg-blue-600 text-white p-4 rounded-lg hover:bg-blue-700 transition duration-200">Повний
+                    Склад (Facade)
+                </button>
+                <button onclick="openModal('reportGeneratorModal')"
+                        class="bg-accent text-white p-4 rounded-lg hover:bg-green-600 transition duration-200">
+                    Універсальний Звіт (Builder)
+                </button>
             </div>
             <div class="bg-white shadow-lg rounded-lg p-6">
                 <h3 class="text-xl font-medium mb-4 text-gray-800">Результат Звіту</h3>
                 <pre id="report-output" class="bg-gray-100 p-4 rounded text-sm overflow-x-auto text-gray-700">Оберіть тип звіту для генерації або скористайтесь універсальним генератором.</pre>
+            </div>
+        </div>
+
+        <div id="contractors-section" class="content-section hidden">
+            <div class="flex justify-between items-center mb-4">
+                <h2 class="text-2xl font-semibold">👤 Список Контрагентів</h2>
+                <button onclick="openContractorModal('create')"
+                        class="bg-accent text-white py-2 px-4 rounded hover:bg-green-600 transition duration-200">
+                    ➕ Додати Контрагента
+                </button>
+            </div>
+
+            <div class="bg-white shadow-lg rounded-lg p-4">
+                <table class="min-w-full divide-y divide-gray-200">
+                    <thead class="bg-gray-50">
+                    <tr>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">ID
+                        </th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                            Назва
+                        </th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                            Телефон
+                        </th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                            Email
+                        </th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                            Адреса
+                        </th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Дії
+                        </th>
+                    </tr>
+                    </thead>
+                    <tbody id="contractors-list" class="bg-white divide-y divide-gray-200">
+                    <tr>
+                        <td colspan="6" class="p-4 text-center text-gray-500">Натисніть "Додати Контрагента" або
+                            завантажте список...
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
             </div>
         </div>
 
@@ -212,8 +384,12 @@
         <div id="suppliers-section" class="content-section hidden">
             <div class="flex justify-between items-center mb-4">
                 <h2 class="text-2xl font-semibold text-gray-800">Управління Постачальниками</h2>
-                <button onclick="openModal('createSupplierModal')" class="bg-blue-800 text-white py-2 px-4 rounded hover:bg-accent transition duration-200 flex items-center">
-                    <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path></svg>
+                <button onclick="openModal('createSupplierModal')"
+                        class="bg-blue-800 text-white py-2 px-4 rounded hover:bg-accent transition duration-200 flex items-center">
+                    <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                              d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
+                    </svg>
                     Додати Нового Постачальника
                 </button>
             </div>
@@ -223,13 +399,20 @@
                 <table class="min-w-full divide-y divide-gray-200">
                     <thead class="bg-gray-50">
                     <tr>
-                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">ID</th>
-                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Назва</th>
-                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Контакт</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">ID
+                        </th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                            Назва
+                        </th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                            Контакт
+                        </th>
                     </tr>
                     </thead>
                     <tbody id="suppliers-list" class="bg-white divide-y divide-gray-200">
-                    <tr><td colspan="3" class="p-4 text-center text-gray-500">Завантаження постачальників...</td></tr>
+                    <tr>
+                        <td colspan="3" class="p-4 text-center text-gray-500">Завантаження постачальників...</td>
+                    </tr>
                     </tbody>
                 </table>
             </div>
@@ -242,13 +425,17 @@
         <h3 class="text-lg font-bold mb-4">Створити Нового Постачальника</h3>
         <form id="create-supplier-form" onsubmit="handleCreateSupplier(event)">
             <input type="text" name="name" placeholder="Назва Компанії" required class="w-full p-2 mb-3 border rounded">
-            <input type="text" name="contactPerson" placeholder="Контактна Особа" required class="w-full p-2 mb-3 border rounded">
+            <input type="text" name="contactPerson" placeholder="Контактна Особа" required
+                   class="w-full p-2 mb-3 border rounded">
             <input type="email" name="email" placeholder="Email" class="w-full p-2 mb-3 border rounded">
             <input type="text" name="phone" placeholder="Телефон" class="w-full p-2 mb-3 border rounded">
 
             <div class="flex justify-end space-x-2 mt-4">
-                <button type="button" onclick="closeModal('createSupplierModal')" class="px-4 py-2 text-gray-600 bg-gray-200 rounded hover:bg-gray-300">Скасувати</button>
-                <button type="submit" class="px-4 py-2 bg-accent text-white rounded hover:bg-green-600">Зберегти</button>
+                <button type="button" onclick="closeModal('createSupplierModal')"
+                        class="px-4 py-2 text-gray-600 bg-gray-200 rounded hover:bg-gray-300">Скасувати
+                </button>
+                <button type="submit" class="px-4 py-2 bg-accent text-white rounded hover:bg-green-600">Зберегти
+                </button>
             </div>
         </form>
     </div>
@@ -260,14 +447,21 @@
         <form id="create-product-form" onsubmit="handleCreateProduct(event)">
             <input type="text" name="name" placeholder="Назва" required class="w-full p-2 mb-3 border rounded">
             <input type="text" name="article" placeholder="Артикул" required class="w-full p-2 mb-3 border rounded">
-            <input type="number" name="price" placeholder="Ціна (0.00)" step="0.01" required class="w-full p-2 mb-3 border rounded">
-            <input type="number" name="supplierId" placeholder="ID Постачальника" required class="w-full p-2 mb-3 border rounded">
-            <input type="number" name="minQuantity" placeholder="Мінімальний Запас (за замовчуванням: 10)" class="w-full p-2 mb-3 border rounded">
-            <input type="number" name="initialQuantity" placeholder="Початкова Кількість (надходження)" class="w-full p-2 mb-3 border rounded">
+            <input type="number" name="price" placeholder="Ціна (0.00)" step="0.01" required
+                   class="w-full p-2 mb-3 border rounded">
+            <input type="number" name="supplierId" placeholder="ID Постачальника" required
+                   class="w-full p-2 mb-3 border rounded">
+            <input type="number" name="minQuantity" placeholder="Мінімальний Запас (за замовчуванням: 10)"
+                   class="w-full p-2 mb-3 border rounded">
+            <input type="number" name="initialQuantity" placeholder="Початкова Кількість (надходження)"
+                   class="w-full p-2 mb-3 border rounded">
 
             <div class="flex justify-end space-x-2 mt-4">
-                <button type="button" onclick="closeModal('createProductModal')" class="px-4 py-2 text-gray-600 bg-gray-200 rounded hover:bg-gray-300">Скасувати</button>
-                <button type="submit" class="px-4 py-2 bg-accent text-white rounded hover:bg-green-600">Зберегти</button>
+                <button type="button" onclick="closeModal('createProductModal')"
+                        class="px-4 py-2 text-gray-600 bg-gray-200 rounded hover:bg-gray-300">Скасувати
+                </button>
+                <button type="submit" class="px-4 py-2 bg-accent text-white rounded hover:bg-green-600">Зберегти
+                </button>
             </div>
         </form>
     </div>
@@ -278,26 +472,82 @@
         <h3 id="movement-modal-title" class="text-lg font-bold mb-4">Реєстрація Руху</h3>
         <form id="movement-form" onsubmit="handleMovement(event)">
             <input type="hidden" id="movement-type">
-            <input type="number" name="productId" placeholder="ID Продукту" required class="w-full p-2 mb-3 border rounded">
-            <input type="number" name="quantity" placeholder="Кількість" required class="w-full p-2 mb-3 border rounded">
-            <input type="number" name="userId" placeholder="ID Користувача (1)" value="1" required class="w-full p-2 mb-3 border rounded">
+            <input type="number" name="productId" placeholder="ID Продукту" required
+                   class="w-full p-2 mb-3 border rounded">
+            <input type="number" name="quantity" placeholder="Кількість" required
+                   class="w-full p-2 mb-3 border rounded">
+            <input type="number" name="userId" placeholder="ID Користувача (1)" value="1" required
+                   class="w-full p-2 mb-3 border rounded">
 
-            <input type="text" id="movement-description-input" name="description" placeholder="Опис / Причина" required class="w-full p-2 mb-3 border rounded">
+            <input type="text" id="movement-description-input" name="description" placeholder="Опис / Причина" required
+                   class="w-full p-2 mb-3 border rounded">
 
             <div class="flex justify-end space-x-2 mt-4">
-                <button type="button" onclick="closeModal('movementModal')" class="px-4 py-2 text-gray-600 bg-gray-200 rounded hover:bg-gray-300">Скасувати</button>
-                <button type="submit" class="px-4 py-2 bg-accent text-white rounded hover:bg-green-600">Виконати</button>
+                <button type="button" onclick="closeModal('movementModal')"
+                        class="px-4 py-2 text-gray-600 bg-gray-200 rounded hover:bg-gray-300">Скасувати
+                </button>
+                <button type="submit" class="px-4 py-2 bg-accent text-white rounded hover:bg-green-600">Виконати
+                </button>
             </div>
         </form>
     </div>
 </div>
 
-<div id="shipmentRequestModal" class="fixed inset-0 bg-gray-600 bg-opacity-50 overflow-y-auto h-full w-full hidden z-50">
+<div id="contractorModal" class="fixed inset-0 bg-gray-600 bg-opacity-50 hidden items-center justify-center z-50">
+    <div class="bg-white rounded-lg shadow-xl w-full max-w-lg p-6">
+        <div class="flex justify-between items-center border-b pb-3">
+            <h3 id="contractorModalTitle" class="text-xl font-semibold text-gray-800">Додати Контрагента</h3>
+            <button onclick="closeModal('contractorModal')" class="text-gray-500 hover:text-gray-800">&times;</button>
+        </div>
+
+        <form id="contractorForm" class="mt-4">
+            <input type="hidden" id="contractorId">
+            <input type="hidden" id="contractorOperationType">
+
+            <div class="mb-4">
+                <label for="contractorName" class="block text-sm font-medium text-gray-700">Назва</label>
+                <input type="text" id="contractorName" required
+                       class="mt-1 block w-full p-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500">
+            </div>
+
+            <div class="mb-4">
+                <label for="contractorPhone" class="block text-sm font-medium text-gray-700">Телефон</label>
+                <input type="text" id="contractorPhone" class="mt-1 block w-full p-2 border border-gray-300 rounded-md">
+            </div>
+
+            <div class="mb-4">
+                <label for="contractorEmail" class="block text-sm font-medium text-gray-700">Email</label>
+                <input type="email" id="contractorEmail"
+                       class="mt-1 block w-full p-2 border border-gray-300 rounded-md">
+            </div>
+
+            <div class="mb-6">
+                <label for="contractorAddress" class="block text-sm font-medium text-gray-700">Адреса</label>
+                <input type="text" id="contractorAddress"
+                       class="mt-1 block w-full p-2 border border-gray-300 rounded-md">
+            </div>
+
+            <div class="flex justify-end space-x-3">
+                <button type="button" onclick="closeModal('contractorModal')"
+                        class="bg-gray-300 text-gray-800 py-2 px-4 rounded-md hover:bg-gray-400">Скасувати
+                </button>
+                <button type="submit" id="saveContractorBtn"
+                        class="bg-accent text-white py-2 px-4 rounded-md hover:bg-green-600">Зберегти
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div id="shipmentRequestModal"
+     class="fixed inset-0 bg-gray-600 bg-opacity-50 overflow-y-auto h-full w-full hidden z-50">
     <div class="relative top-10 mx-auto p-6 border w-2/5 shadow-lg rounded-md bg-white">
         <h3 class="text-lg font-bold mb-4">Комплексне Відвантаження (Invoice)</h3>
         <form id="shipment-request-form" onsubmit="handleProcessShipment(event)">
-            <input type="number" name="contractorId" placeholder="ID Контрагента" required class="w-full p-2 mb-3 border rounded">
-            <input type="number" name="userId" placeholder="ID Користувача (1)" value="1" required class="w-full p-2 mb-3 border rounded">
+            <input type="number" name="contractorId" placeholder="ID Контрагента" required
+                   class="w-full p-2 mb-3 border rounded">
+            <input type="number" name="userId" placeholder="ID Користувача (1)" value="1" required
+                   class="w-full p-2 mb-3 border rounded">
 
             <h4 class="font-semibold mt-4 mb-2">Товари для Відвантаження</h4>
             <div id="shipment-items-container" class="space-y-2 border p-3 rounded bg-gray-50">
@@ -306,14 +556,22 @@
                     <input type="number" name="quantity" placeholder="Кількість" class="w-24 p-2 border rounded">
                 </div>
             </div>
-            <button type="button" onclick="addShipmentItem()" class="mt-2 text-blue-600 hover:text-blue-800 flex items-center">
-                <svg class="w-5 h-5 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path></svg>
+            <button type="button" onclick="addShipmentItem()"
+                    class="mt-2 text-blue-600 hover:text-blue-800 flex items-center">
+                <svg class="w-5 h-5 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                          d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
+                </svg>
                 Додати товар
             </button>
 
             <div class="flex justify-end space-x-2 mt-6">
-                <button type="button" onclick="closeModal('shipmentRequestModal')" class="px-4 py-2 text-gray-600 bg-gray-200 rounded hover:bg-gray-300">Скасувати</button>
-                <button type="submit" class="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700">Провести Відвантаження</button>
+                <button type="button" onclick="closeModal('shipmentRequestModal')"
+                        class="px-4 py-2 text-gray-600 bg-gray-200 rounded hover:bg-gray-300">Скасувати
+                </button>
+                <button type="submit" class="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700">Провести
+                    Відвантаження
+                </button>
             </div>
         </form>
     </div>
@@ -325,21 +583,31 @@
         <form id="edit-product-form" onsubmit="handleUpdateProduct(event)">
             <input type="hidden" id="edit-product-id" name="id">
 
-            <input type="text" name="name" id="edit-name" placeholder="Назва" required class="w-full p-2 mb-3 border rounded">
-            <input type="text" name="article" id="edit-article" placeholder="Артикул" required class="w-full p-2 mb-3 border rounded">
-            <input type="number" name="price" id="edit-price" placeholder="Ціна (0.00)" step="0.01" required class="w-full p-2 mb-3 border rounded">
-            <input type="number" name="minQuantity" id="edit-minQuantity" placeholder="Мінімальний Запас" class="w-full p-2 mb-3 border rounded">
-            <input type="number" name="supplierId" id="edit-supplierId" placeholder="ID Постачальника" class="w-full p-2 mb-3 border rounded">
+            <input type="text" name="name" id="edit-name" placeholder="Назва" required
+                   class="w-full p-2 mb-3 border rounded">
+            <input type="text" name="article" id="edit-article" placeholder="Артикул" required
+                   class="w-full p-2 mb-3 border rounded">
+            <input type="number" name="price" id="edit-price" placeholder="Ціна (0.00)" step="0.01" required
+                   class="w-full p-2 mb-3 border rounded">
+            <input type="number" name="minQuantity" id="edit-minQuantity" placeholder="Мінімальний Запас"
+                   class="w-full p-2 mb-3 border rounded">
+            <input type="number" name="supplierId" id="edit-supplierId" placeholder="ID Постачальника"
+                   class="w-full p-2 mb-3 border rounded">
 
             <div class="flex justify-end space-x-2 mt-4">
-                <button type="button" onclick="closeModal('editProductModal')" class="px-4 py-2 text-gray-600 bg-gray-200 rounded hover:bg-gray-300">Скасувати</button>
-                <button type="submit" class="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700">Зберегти Зміни</button>
+                <button type="button" onclick="closeModal('editProductModal')"
+                        class="px-4 py-2 text-gray-600 bg-gray-200 rounded hover:bg-gray-300">Скасувати
+                </button>
+                <button type="submit" class="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700">Зберегти
+                    Зміни
+                </button>
             </div>
         </form>
     </div>
 </div>
 
-<div id="reportGeneratorModal" class="fixed inset-0 bg-gray-600 bg-opacity-50 overflow-y-auto h-full w-full hidden z-50">
+<div id="reportGeneratorModal"
+     class="fixed inset-0 bg-gray-600 bg-opacity-50 overflow-y-auto h-full w-full hidden z-50">
     <div class="relative top-20 mx-auto p-5 border w-96 shadow-lg rounded-md bg-white">
         <h3 class="text-lg font-bold mb-4">Універсальний Генератор Звітів</h3>
         <form id="report-generator-form" onsubmit="handleGenerateReport(event)">
@@ -355,8 +623,11 @@
             <input type="datetime-local" name="endDate" class="w-full p-2 mb-3 border rounded">
 
             <div class="flex justify-end space-x-2 mt-4">
-                <button type="button" onclick="closeModal('reportGeneratorModal')" class="px-4 py-2 text-gray-600 bg-gray-200 rounded hover:bg-gray-300">Скасувати</button>
-                <button type="submit" class="px-4 py-2 bg-accent text-white rounded hover:bg-green-600">Генерувати</button>
+                <button type="button" onclick="closeModal('reportGeneratorModal')"
+                        class="px-4 py-2 text-gray-600 bg-gray-200 rounded hover:bg-gray-300">Скасувати
+                </button>
+                <button type="submit" class="px-4 py-2 bg-accent text-white rounded hover:bg-green-600">Генерувати
+                </button>
             </div>
         </form>
     </div>
@@ -396,6 +667,8 @@
             if (sectionId === 'invoices') loadInvoices();
             if (sectionId === 'notifications') loadNotifications();
             if (sectionId === 'suppliers') loadSuppliers();
+            if (sectionId === 'movements') loadMovements();
+            if (sectionId === 'contractors') loadContractors();
         };
 
         navLinks.forEach(link => {
@@ -407,6 +680,15 @@
 
         switchSection('products');
         loadUnreadCount();
+
+        setInterval(() => {
+            loadUnreadCount();
+
+            const activeSection = document.querySelector('.active-link');
+            if (activeSection && activeSection.getAttribute('data-section') === 'notifications') {
+                loadNotifications();
+            }
+        }, 1000);
 
         const loginForm = document.getElementById('login-form');
         const registerForm = document.getElementById('register-form');
@@ -450,7 +732,7 @@
         try {
             const response = await fetch(`${AUTH_API_URL}/register`, {
                 method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
+                headers: {'Content-Type': 'application/json'},
                 body: JSON.stringify(data)
             });
 
@@ -486,7 +768,7 @@
         try {
             const response = await fetch(`${AUTH_API_URL}/login`, {
                 method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
+                headers: {'Content-Type': 'application/json'},
                 body: JSON.stringify(data)
             });
 
@@ -537,6 +819,82 @@
         window.location.reload();
     }
 
+    function openModal(modalId) {
+        const modalElement = document.getElementById(modalId);
+        if (modalElement) {
+            // Замінюємо 'hidden' на 'flex' для відображення
+            modalElement.classList.remove('hidden');
+            modalElement.classList.add('flex');
+        }
+    }
+
+    function closeModal(modalId) {
+        const modalElement = document.getElementById(modalId);
+        if (modalElement) {
+            // Замінюємо 'flex' на 'hidden' для приховування
+            modalElement.classList.add('hidden');
+            modalElement.classList.remove('flex');
+        }
+    }
+
+    function openContractorModal(type, id = null) {
+        const modalTitle = document.getElementById('contractorModalTitle');
+        const form = document.getElementById('contractorForm');
+
+        document.getElementById('contractorOperationType').value = type;
+        document.getElementById('contractorId').value = id;
+
+        form.reset(); // Очистити форму перед відкриттям
+
+        if (type === 'create') {
+            modalTitle.textContent = '➕ Додати Нового Контрагента';
+        } else if (type === 'edit' && id) {
+            modalTitle.textContent = '✏️ Редагувати Контрагента (ID: ' + id + ')';
+            // Тут має бути функція для завантаження даних контрагента за ID у форму
+            // loadContractorDataForEdit(id);
+        }
+
+        openModal('contractorModal');
+    }
+
+
+    document.getElementById('contractorForm').addEventListener('submit', async function (e) {
+        e.preventDefault();
+
+        const id = document.getElementById('contractorId').value;
+        const type = document.getElementById('contractorOperationType').value;
+
+        const contractorData = {
+            name: document.getElementById('contractorName').value,
+            phone: document.getElementById('contractorPhone').value,
+            email: document.getElementById('contractorEmail').value,
+            address: document.getElementById('contractorAddress').value,
+        };
+
+        const method = type === 'create' ? 'POST' : 'PUT';
+        const url = type === 'create'
+            ? `${API_BASE_URL}/contractors`
+            : `${API_BASE_URL}/contractors/${id}`;
+
+        try {
+            const response = await fetch(url, {
+                method: method,
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify(contractorData)
+            });
+
+            if (!response.ok) throw new Error('Помилка збереження контрагента.');
+
+            closeModal('contractorModal');
+            loadContractors(); // Оновити список після успішної операції
+            // displayMessage('Контрагент успішно збережено!', false); // Припустимо, є така функція
+
+        } catch (error) {
+            console.error('Save error:', error);
+            // displayMessage(error.message, true);
+        }
+    });
+
     function openEditProductModal(id) {
         // 1. Завантажуємо дані поточного продукту (GET /api/products/{id})
         fetch(`${API_BASE_URL}/products/${id}`)
@@ -582,7 +940,7 @@
         try {
             const response = await fetch(`${API_BASE_URL}/products/${productId}`, {
                 method: 'PUT',
-                headers: { 'Content-Type': 'application/json' },
+                headers: {'Content-Type': 'application/json'},
                 body: JSON.stringify(data)
             });
 
@@ -670,7 +1028,7 @@
         try {
             const response = await fetch(`${API_BASE_URL}/products`, {
                 method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
+                headers: {'Content-Type': 'application/json'},
                 body: JSON.stringify(data)
             });
             if (!response.ok) throw new Error('Помилка створення товару: ' + response.statusText);
@@ -688,7 +1046,7 @@
     async function deleteProduct(id) {
         if (!confirm(`Ви впевнені, що хочете видалити товар з ID: ${id}?`)) return;
         try {
-            const response = await fetch(`${API_BASE_URL}/products/${id}`, { method: 'DELETE' });
+            const response = await fetch(`${API_BASE_URL}/products/${id}`, {method: 'DELETE'});
             if (!response.ok) throw new Error('Помилка видалення товару: ' + response.statusText);
 
             displayMessage(`Товар ID:${id} успішно видалено.`);
@@ -753,7 +1111,7 @@
         try {
             const response = await fetch(`${API_BASE_URL}/movements/${type}`, {
                 method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
+                headers: {'Content-Type': 'application/json'},
                 body: JSON.stringify(data)
             });
             if (!response.ok) throw new Error(`Помилка реєстрації ${type}: ` + response.statusText);
@@ -773,30 +1131,65 @@
         const start = document.getElementById('movement-start-date').value;
         const end = document.getElementById('movement-end-date').value;
 
-        if (!start || !end) return alert('Оберіть обидві дати та час.');
+        // 1. ВИПРАВЛЕННЯ: Використовуйте коректний ID з HTML
+        const listElement = document.getElementById('movement-table-body');
 
-        const listElement = document.getElementById('movements-list');
+        // Додана перевірка на випадок, якщо DOM ще не завантажився (хоча це малоймовірно, якщо функція викликається по кліку)
+        if (!listElement) {
+            console.error("Помилка: Не знайдено елемент <tbody> з ID 'movement-table-body'.");
+            return;
+        }
+
         listElement.innerHTML = '<tr><td colspan="5" class="p-4 text-center text-gray-500">Завантаження...</td></tr>';
 
+        let url = `${API_BASE_URL}/movements`;
+        const params = [];
+
+        if (start) {
+            params.push(`start=${start}:00`);
+        }
+        if (end) {
+            params.push(`end=${end}:00`);
+        }
+
+        if (params.length > 0) {
+            url += '?' + params.join('&');
+        }
+
         try {
-            // Використовуємо ендпоінт GET /api/movements?start=...&end=...
-            const response = await fetch(`${API_BASE_URL}/movements?start=${start}:00&end=${end}:00`);
+            const response = await fetch(url);
+
+            if (!response.ok) {
+                const errorText = await response.text();
+                throw new Error(`Помилка (${response.status}): ${errorText || 'Невдале завантаження.'}`);
+            }
+
             const movements = await response.json();
 
+            if (movements.length === 0) {
+                listElement.innerHTML = '<tr><td colspan="5" class="p-4 text-center text-gray-500">Руху товарів за обраний період не знайдено.</td></tr>';
+                return;
+            }
+
             listElement.innerHTML = movements.map(m => {
+                // Припускаємо, що MovementResponseDTO повертає productName
+                const productName = m.productName || m.product.id;
+                const description = m.description || m.reason || '-';
                 const date = new Date(m.date).toLocaleString('uk-UA');
+
                 return `
-                        <tr class="hover:bg-gray-50">
-                            <td class="px-6 py-4 whitespace-nowrap">${date}</td>
-                            <td class="px-6 py-4 whitespace-nowrap font-semibold">${m.type}</td>
-                            <td class="px-6 py-4 whitespace-nowrap">${m.product.id}</td>
-                            <td class="px-6 py-4 whitespace-nowrap">${m.quantity}</td>
-                            <td class="px-6 py-4 whitespace-nowrap">${m.description || m.reason || '-'}</td>
-                        </tr>
-                    `;
+                    <tr class="hover:bg-gray-50">
+                        <td class="px-6 py-4 whitespace-nowrap">${date}</td>
+                        <td class="px-6 py-4 whitespace-nowrap font-semibold">${m.type}</td>
+                        <td class="px-6 py-4 whitespace-nowrap">${productName}</td>
+                        <td class="px-6 py-4 whitespace-nowrap">${m.quantity}</td>
+                        <td class="px-6 py-4 whitespace-nowrap">${description}</td>
+                    </tr>
+                `;
             }).join('');
+
         } catch (error) {
-            listElement.innerHTML = '<tr><td colspan="5" class="p-4 text-center text-red-500">Помилка завантаження рухів.</td></tr>';
+            listElement.innerHTML = `<tr><td colspan="5" class="p-4 text-center text-red-500">${error.message}</td></tr>`;
             console.error('Error loading movements:', error);
         }
     }
@@ -839,6 +1232,90 @@
         container.insertAdjacentHTML('beforeend', newItemHtml);
     }
 
+    async function loadMovements() {
+        renderMovements([]);
+        document.getElementById('movement-table-body').innerHTML = '<tr><td colspan="5" class="text-center py-4">Завантаження даних...</td></tr>';
+
+        try {
+            const response = await fetch(`${API_BASE_URL}/movements`);
+            if (!response.ok) throw new Error('Помилка завантаження історії руху.');
+
+            const movements = await response.json();
+            renderMovements(movements);
+
+        } catch (error) {
+            displayMessage(error.message, true);
+            document.getElementById('movement-table-body').innerHTML = '<tr><td colspan="5" class="text-center py-4 text-red-500">Помилка: ' + error.message + '</td></tr>';
+        }
+    }
+
+    function renderMovements(movements) {
+        const tableBody = document.getElementById('movement-table-body'); // Припускаємо, що у вас є tbody з цим ID
+        tableBody.innerHTML = '';
+
+        if (movements.length === 0) {
+            tableBody.innerHTML = '<tr><td colspan="5" class="text-center py-4">Руху товарів не знайдено.</td></tr>';
+            return;
+        }
+
+        movements.forEach(m => {
+            const row = tableBody.insertRow();
+
+            // Форматуємо дату: YYYY-MM-DD HH:MM
+            const formattedDate = new Date(m.date).toLocaleString('uk-UA', {
+                year: 'numeric', month: '2-digit', day: '2-digit',
+                hour: '2-digit', minute: '2-digit'
+            });
+
+            row.insertCell().textContent = formattedDate; // ДАТА
+            row.insertCell().textContent = m.type;        // ТИП (Arrival, Shipment, WriteOff)
+            row.insertCell().textContent = m.productId + ' - ' + m.productName; // ПРОДУКТ ID (та Name)
+            row.insertCell().textContent = m.quantity;    // КІЛЬКІСТЬ
+            row.insertCell().textContent = m.description; // ОПИС/ПРИЧИНА
+
+            // Додайте класи для стилізації рядків, якщо потрібно
+            if (m.type === 'ARRIVAL') {
+                row.classList.add('bg-green-50');
+            } else if (m.type === 'SHIPMENT' || m.type === 'WRITEOFF') {
+                row.classList.add('bg-red-50');
+            }
+        });
+    }
+
+    async function loadContractors() {
+        const listElement = document.getElementById('contractors-list');
+        listElement.innerHTML = '<tr><td colspan="6" class="p-4 text-center text-gray-500">Завантаження контрагентів...</td></tr>';
+
+        try {
+            const response = await fetch(`${API_BASE_URL}/contractors`);
+            if (!response.ok) throw new Error('Помилка завантаження контрагентів.');
+
+            const contractors = await response.json();
+
+            if (contractors.length === 0) {
+                listElement.innerHTML = '<tr><td colspan="6" class="p-4 text-center text-gray-500">Контрагентів не знайдено.</td></tr>';
+                return;
+            }
+
+            listElement.innerHTML = contractors.map(c => `
+            <tr class="hover:bg-gray-50">
+                <td class="px-6 py-4 whitespace-nowrap">${c.id}</td>
+                <td class="px-6 py-4 whitespace-nowrap font-medium">${c.name}</td>
+                <td class="px-6 py-4 whitespace-nowrap">${c.phone || '-'}</td>
+                <td class="px-6 py-4 whitespace-nowrap">${c.email || '-'}</td>
+                <td class="px-6 py-4 whitespace-nowrap">${c.address || '-'}</td>
+                <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+                    <button onclick="openContractorModal('edit', ${c.id})" class="text-indigo-600 hover:text-indigo-900 mr-2">Редагувати</button>
+                    </td>
+            </tr>
+        `).join('');
+
+        } catch (error) {
+            listElement.innerHTML = `<tr><td colspan="6" class="p-4 text-center text-red-500">Помилка: ${error.message}</td></tr>`;
+            console.error('Error loading contractors:', error);
+        }
+    }
+
     async function handleProcessShipment(event) {
         event.preventDefault();
         const form = event.target;
@@ -867,7 +1344,7 @@
         try {
             const response = await fetch(`${API_BASE_URL}/invoices/process-shipment`, {
                 method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
+                headers: {'Content-Type': 'application/json'},
                 body: JSON.stringify(data)
             });
             if (!response.ok) throw new Error('Помилка комплексного відвантаження: ' + response.statusText);
@@ -957,7 +1434,7 @@
 
     async function markAsRead(id) {
         try {
-            const response = await fetch(`${API_BASE_URL}/notifications/${id}/read`, { method: 'PUT' });
+            const response = await fetch(`${API_BASE_URL}/notifications/${id}/read`, {method: 'PUT'});
             if (!response.ok) throw new Error('Помилка: не вдалося позначити як прочитане.');
 
             displayMessage(`Сповіщення ID:${id} позначено як прочитане.`);
@@ -1035,7 +1512,7 @@
         try {
             const response = await fetch(`${API_BASE_URL}/suppliers`, {
                 method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
+                headers: {'Content-Type': 'application/json'},
                 body: JSON.stringify(data)
             });
 
@@ -1070,7 +1547,7 @@
         try {
             const response = await fetch(`${API_BASE_URL}/reports/generate`, {
                 method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
+                headers: {'Content-Type': 'application/json'},
                 body: JSON.stringify(data)
             });
             if (!response.ok) throw new Error('Помилка генерації універсального звіту: ' + response.statusText);

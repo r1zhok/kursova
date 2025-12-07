@@ -5,6 +5,7 @@ import org.r1zhok.app.kursova_backend.service.ReportBuilder;
 import org.r1zhok.app.kursova_backend.service.WarehouseFacade;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.*;
 
 import java.time.LocalDateTime;
@@ -12,6 +13,7 @@ import java.time.LocalDateTime;
 @RestController
 @RequestMapping("/api/reports")
 @CrossOrigin(origins = "*")
+@Transactional
 public class ReportController {
 
     @Autowired
@@ -20,10 +22,7 @@ public class ReportController {
     @Autowired
     private WarehouseFacade warehouseFacade;
 
-    /**
-     * Генерація звіту стану складу
-     * GET /api/reports/warehouse-status
-     */
+    @Transactional(readOnly = true)
     @GetMapping("/warehouse-status")
     public ResponseEntity<ReportBuilder.WarehouseStatusReport> getWarehouseStatusReport() {
         // Builder Pattern
@@ -34,10 +33,6 @@ public class ReportController {
         return ResponseEntity.ok((ReportBuilder.WarehouseStatusReport) report);
     }
 
-    /**
-     * Генерація звіту динаміки руху товарів
-     * GET /api/reports/movement-dynamics?start=...&end=...
-     */
     @GetMapping("/movement-dynamics")
     public ResponseEntity<ReportBuilder.MovementDynamicsReport> getMovementDynamicsReport(
             @RequestParam LocalDateTime start,
@@ -52,10 +47,7 @@ public class ReportController {
         return ResponseEntity.ok((ReportBuilder.MovementDynamicsReport) report);
     }
 
-    /**
-     * Генерація фінансового звіту
-     * GET /api/reports/financial-summary
-     */
+
     @GetMapping("/financial-summary")
     public ResponseEntity<ReportBuilder.FinancialSummaryReport> getFinancialSummaryReport() {
         // Builder Pattern
@@ -66,10 +58,7 @@ public class ReportController {
         return ResponseEntity.ok((ReportBuilder.FinancialSummaryReport) report);
     }
 
-    /**
-     * Повний звіт складу (Facade Pattern)
-     * GET /api/reports/full-warehouse
-     */
+
     @GetMapping("/full-warehouse")
     public ResponseEntity<WarehouseFacade.WarehouseReport> getFullWarehouseReport() {
         // Facade Pattern
@@ -77,10 +66,6 @@ public class ReportController {
         return ResponseEntity.ok(report);
     }
 
-    /**
-     * Універсальна генерація звіту
-     * POST /api/reports/generate
-     */
     @PostMapping("/generate")
     public ResponseEntity<ReportBuilder.Report> generateReport(@RequestBody ReportRequestDTO request) {
         ReportBuilder.ReportType type = ReportBuilder.ReportType.valueOf(request.getReportType());

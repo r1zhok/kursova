@@ -11,7 +11,6 @@ import org.springframework.stereotype.Service;
 import java.util.List;
 
 @Service
-@Transactional
 public class WarehouseFacade {
 
     @Autowired
@@ -32,9 +31,7 @@ public class WarehouseFacade {
     @Autowired
     private NotificationRepository notificationRepository;
 
-    /**
-     * Комплексна операція: створення товару з початковим надходженням
-     */
+
     public Product registerProductWithInitialStock(
             Product product,
             Integer initialQuantity,
@@ -57,9 +54,6 @@ public class WarehouseFacade {
         return savedProduct;
     }
 
-    /**
-     * Комплексна операція: відвантаження з автоматичним створенням накладної
-     */
     public Invoice processShipment(
             Long contractorId,
             List<ShipmentItem> items,
@@ -92,9 +86,6 @@ public class WarehouseFacade {
         return invoice;
     }
 
-    /**
-     * Отримання повного звіту по складу
-     */
     public WarehouseReport getFullWarehouseReport() {
         List<Product> allProducts = productRepository.findAll();
         List<Product> lowStockProducts = productRepository.findLowStockProducts();
@@ -134,7 +125,6 @@ public class WarehouseFacade {
         private List<Product> products;
         private List<Product> lowStockProducts;
 
-        // Getters and Setters
         public Integer getTotalProducts() { return totalProducts; }
         public void setTotalProducts(Integer totalProducts) { this.totalProducts = totalProducts; }
 

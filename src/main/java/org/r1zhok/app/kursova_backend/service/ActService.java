@@ -24,9 +24,10 @@ public class ActService extends DocumentProcessor<Act> {
     @Autowired
     private MovementService movementService;
 
-    /**
-     * Створення нового акту з використанням Template Method
-     */
+    @Autowired
+    private NotificationService notificationService;
+
+
     public Act createAct(Long userId) {
         User user = userRepository.findById(userId)
                 .orElseThrow(() -> new RuntimeException("Користувач не знайдено"));
@@ -38,9 +39,7 @@ public class ActService extends DocumentProcessor<Act> {
         return processDocument(act);
     }
 
-    /**
-     * Додавання списання до акту
-     */
+
     public Act addWriteOffToAct(Long actId, Long productId, Integer quantity,
                                 Long userId, String reason) {
         Act act = actRepository.findById(actId)
@@ -64,7 +63,6 @@ public class ActService extends DocumentProcessor<Act> {
                 .orElseThrow(() -> new RuntimeException("Акт не знайдено"));
     }
 
-    // ========== Template Method Implementation ==========
 
     @Override
     protected void validate(Act act) {
@@ -100,8 +98,6 @@ public class ActService extends DocumentProcessor<Act> {
 
     @Override
     protected void sendNotifications(Act act) {
-        // Hook method
-        System.out.println("📋 Акт списання " + act.getNumber() + " створено. " +
-                "Списано на суму: " + act.getTotalAmount());
+        notificationService.createNotification("Created new act");
     }
 }

@@ -26,9 +26,9 @@ public class InvoiceService extends DocumentProcessor<Invoice> {
     @Autowired
     private MovementService movementService;
 
-    /**
-     * Створення нової накладної з використанням Template Method
-     */
+    @Autowired
+    private NotificationService notificationService;
+
     public Invoice createInvoice(Long contractorId, InvoiceType type, Long userId) {
         Contractor contractor = contractorRepository.findById(contractorId)
                 .orElseThrow(() -> new RuntimeException("Контрагент не знайдено"));
@@ -45,9 +45,7 @@ public class InvoiceService extends DocumentProcessor<Invoice> {
         return processDocument(invoice);
     }
 
-    /**
-     * Додавання руху товару до накладної
-     */
+
     public Invoice addMovementToInvoice(Long invoiceId, Long productId, Integer quantity, Long userId) {
         Invoice invoice = invoiceRepository.findById(invoiceId)
                 .orElseThrow(() -> new RuntimeException("Накладна не знайдена"));
@@ -79,7 +77,6 @@ public class InvoiceService extends DocumentProcessor<Invoice> {
                 .orElseThrow(() -> new RuntimeException("Накладна не знайдена"));
     }
 
-    // ========== Template Method Implementation ==========
 
     @Override
     protected void validate(Invoice invoice) {
@@ -121,8 +118,6 @@ public class InvoiceService extends DocumentProcessor<Invoice> {
 
     @Override
     protected void sendNotifications(Invoice invoice) {
-        // Hook method - можна додати відправку email, SMS тощо
-        System.out.println("📧 Накладна " + invoice.getNumber() + " створена для " +
-                invoice.getContractor().getName());
+        notificationService.createNotification("Created new Invoice");
     }
 }

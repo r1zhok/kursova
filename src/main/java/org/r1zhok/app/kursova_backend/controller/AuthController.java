@@ -21,10 +21,6 @@ public class AuthController {
     @Autowired
     private UserRepository userRepository;
 
-    /**
-     * Реєстрація нового користувача
-     * POST /api/auth/register
-     */
     @PostMapping("/register")
     public ResponseEntity<?> registerUser(@RequestBody RegisterRequest request) {
         if (userRepository.findByEmail(request.getEmail()).isPresent()) {
@@ -38,10 +34,6 @@ public class AuthController {
         return new ResponseEntity<>("Користувач успішно зареєстрований.", HttpStatus.CREATED);
     }
 
-    /**
-     * Вхід користувача
-     * POST /api/auth/login
-     */
     @PostMapping("/login")
     public ResponseEntity<?> authenticateUser(@RequestBody LoginRequest request) {
         Optional<User> userOptional = userRepository.findByEmail(request.getEmail());

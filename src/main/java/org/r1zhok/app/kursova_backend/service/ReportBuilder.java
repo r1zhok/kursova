@@ -7,6 +7,7 @@ import org.r1zhok.app.kursova_backend.repository.ProductMovementRepository;
 import org.r1zhok.app.kursova_backend.repository.ProductRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
@@ -15,6 +16,7 @@ import java.util.Map;
 import java.util.stream.Collectors;
 
 @Component
+@Transactional
 public class ReportBuilder {
 
     @Autowired

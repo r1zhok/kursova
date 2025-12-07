@@ -16,9 +16,16 @@ public class NotificationService {
     @Autowired
     private NotificationRepository notificationRepository;
 
-    /**
-     * Створення сповіщення про низький запас
-     */
+    public Notification createNotification(String message) {
+        Notification notification = new Notification(message);
+        Notification saved = notificationRepository.save(notification);
+
+        System.out.println("🔔 NEW NOTIFICATION: " + message);
+
+        return saved;
+    }
+
+
     public Notification createLowStockNotification(Product product) {
         String message = String.format(
                 "⚠️ УВАГА! Товар '%s' (артикул: %s) досяг мінімального запасу. " +
@@ -29,7 +36,7 @@ public class NotificationService {
                 product.getMinQuantity()
         );
 
-        Notification notification = new Notification(product, message);
+        Notification notification = new Notification(message);
         Notification saved = notificationRepository.save(notification);
 
         System.out.println("📧 " + message);
@@ -37,16 +44,12 @@ public class NotificationService {
         return saved;
     }
 
-    /**
-     * Отримання непрочитаних сповіщень
-     */
+
     public List<Notification> getUnreadNotifications() {
         return notificationRepository.findByIsReadFalse();
     }
 
-    /**
-     * Позначити як прочитане
-     */
+
     public void markAsRead(Long notificationId) {
         Notification notification = notificationRepository.findById(notificationId)
                 .orElseThrow(() -> new RuntimeException("Сповіщення не знайдено"));
@@ -55,18 +58,12 @@ public class NotificationService {
         notificationRepository.save(notification);
     }
 
-    /**
-     * Отримання всіх сповіщень
-     */
+
     public List<Notification> getAllNotifications() {
         return notificationRepository.findAll();
     }
 
-    /**
-     * Видалення старих прочитаних сповіщень
-     */
     public void cleanupOldNotifications() {
-        // Можна додати логіку видалення сповіщень старших за N днів
         System.out.println("🧹 Очистка старих сповіщень...");
     }
 }

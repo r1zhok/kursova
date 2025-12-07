@@ -36,10 +36,6 @@ public class MovementController {
     @Autowired
     private StockSubject stockSubject;
 
-    /**
-     * Створення надходження товару
-     * POST /api/movements/arrival
-     */
     @PostMapping("/arrival")
     public ResponseEntity<MovementResponseDTO> createArrival(@RequestBody MovementDTO dto) {
         var product = productRepository.findById(dto.getProductId())
@@ -64,10 +60,6 @@ public class MovementController {
         return new ResponseEntity<>(responseDto, HttpStatus.CREATED);
     }
 
-    /**
-     * Створення відвантаження товару
-     * POST /api/movements/shipment
-     */
     @PostMapping("/shipment")
     public ResponseEntity<MovementResponseDTO> createShipment(@RequestBody MovementDTO dto) {
         var product = productRepository.findById(dto.getProductId())
@@ -92,10 +84,6 @@ public class MovementController {
         return new ResponseEntity<>(responseDto, HttpStatus.CREATED);
     }
 
-    /**
-     * Створення списання товару
-     * POST /api/movements/writeoff
-     */
     @PostMapping("/writeoff")
     public ResponseEntity<MovementResponseDTO> createWriteOff(@RequestBody MovementDTO dto) {
         var product = productRepository.findById(dto.getProductId())
@@ -120,10 +108,6 @@ public class MovementController {
         return new ResponseEntity<>(responseDto, HttpStatus.CREATED);
     }
 
-    /**
-     * Отримання всіх рухів товару
-     * GET /api/movements/product/{productId}
-     */
     @GetMapping("/product/{productId}")
     public ResponseEntity<List<MovementResponseDTO>> getMovementsByProduct(@PathVariable Long productId) {
         List<ProductMovement> movements = movementRepository.findByProduct_Id(productId);
@@ -137,15 +121,17 @@ public class MovementController {
         return ResponseEntity.ok(dtos);
     }
 
-    /**
-     * Отримання рухів за період
-     * GET /api/movements?start=2024-01-01T00:00:00&end=2024-12-31T23:59:59
-     */
     @GetMapping
     public ResponseEntity<List<MovementResponseDTO>> getMovementsByDateRange(
-            @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime start,
-            @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime end) {
-        List<ProductMovement> movements = movementRepository.findByDateBetween(start, end);
+            @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime start,
+            @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime end) {
+        LocalDateTime actualStart = (start != null)
+                ? start
+                : LocalDateTime.of(1970, 1, 1, 0, 0, 0);
+        LocalDateTime actualEnd = (end != null)
+                ? end
+                : LocalDateTime.now();
+        List<ProductMovement> movements = movementRepository.findByDateBetween(actualStart, actualEnd);
         List<MovementResponseDTO> dtos = movements.stream()
                 .map(movement -> {
                     String productName = movement.getProduct() != null ? movement.getProduct().getName() : "N/A";

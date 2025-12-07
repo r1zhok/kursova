@@ -27,19 +27,14 @@ public class MovementService {
     @Autowired
     private StockSubject stockSubject;
 
-    /**
-     * Створення надходження
-     */
     public Arrival createArrival(Long productId, Integer quantity, Long userId, String description) {
         Product product = productRepository.findById(productId)
                 .orElseThrow(() -> new RuntimeException("Товар не знайдено"));
 
         int oldQuantity = product.getQuantity();
 
-        // Factory Pattern
         Arrival arrival = movementFactory.createArrival(productId, quantity, userId, description);
 
-        // Strategy Pattern - виконання
         arrival.execute();
 
         Arrival saved = movementRepository.save(arrival);
@@ -51,14 +46,10 @@ public class MovementService {
         return saved;
     }
 
-    /**
-     * Створення відвантаження
-     */
     public Shipment createShipment(Long productId, Integer quantity, Long userId, String description) {
         Product product = productRepository.findById(productId)
                 .orElseThrow(() -> new RuntimeException("Товар не знайдено"));
 
-        // Перевірка наявності
         if (product.getQuantity() < quantity) {
             throw new InsufficientStockException(
                     String.format("Недостатньо товару '%s'. Доступно: %d, потрібно: %d",
@@ -83,14 +74,11 @@ public class MovementService {
         return saved;
     }
 
-    /**
-     * Створення списання
-     */
+
     public WriteOff createWriteOff(Long productId, Integer quantity, Long userId, String reason) {
         Product product = productRepository.findById(productId)
                 .orElseThrow(() -> new RuntimeException("Товар не знайдено"));
 
-        // Перевірка наявності
         if (product.getQuantity() < quantity) {
             throw new InsufficientStockException(
                     String.format("Недостатньо товару для списання '%s'. Доступно: %d",
@@ -115,16 +103,11 @@ public class MovementService {
         return saved;
     }
 
-    /**
-     * Отримання рухів по товару
-     */
     public List<ProductMovement> getMovementsByProduct(Long productId) {
         return movementRepository.findByProduct_Id(productId);
     }
 
-    /**
-     * Отримання рухів за період
-     */
+
     public List<ProductMovement> getMovementsByDateRange(LocalDateTime start, LocalDateTime end) {
         return movementRepository.findByDateBetween(start, end);
     }
