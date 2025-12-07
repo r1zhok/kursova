@@ -17,4 +17,4 @@ spring:
         format_sql: true
         jdbc:
           time_zone: Europe/Kyiv
-    show-sql: true
+    show-sql: false

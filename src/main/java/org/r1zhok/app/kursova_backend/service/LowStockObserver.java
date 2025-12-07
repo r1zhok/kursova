@@ -29,7 +29,7 @@ public class LowStockObserver implements StockObserver {
                 product.getMinQuantity()
         );
 
-        Notification notification = new Notification(product, message);
+        Notification notification = new Notification(message);
         notificationRepository.save(notification);
 
         System.out.println("📧 Створено сповіщення: " + message);

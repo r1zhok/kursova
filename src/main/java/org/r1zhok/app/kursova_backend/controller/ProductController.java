@@ -28,10 +28,6 @@ public class ProductController {
     @Autowired
     private SupplierRepository supplierRepository;
 
-    /**
-     * Створення нового товару з початковим надходженням
-     * POST /api/products
-     */
     @PostMapping
     public ResponseEntity<ProductDto> createProduct(@RequestBody ProductCreateDTO dto) {
         Supplier supplier = supplierRepository.findById(dto.getSupplierId())
@@ -49,30 +45,18 @@ public class ProductController {
         return new ResponseEntity<>(created, HttpStatus.CREATED);
     }
 
-    /**
-     * Отримання всіх товарів
-     * GET /api/products
-     */
     @GetMapping
     public ResponseEntity<List<ProductDto>> getAllProducts() {
         var products = productService.getAllProducts().stream().map(ProductDto::from).toList();
         return ResponseEntity.ok(products);
     }
 
-    /**
-     * Отримання товару по ID
-     * GET /api/products/{id}
-     */
     @GetMapping("/{id}")
     public ResponseEntity<ProductDto> getProductById(@PathVariable Long id) {
         var product = ProductDto.from(productService.getProductById(id));
         return ResponseEntity.ok(product);
     }
 
-    /**
-     * Оновлення товару
-     * PUT /api/products/{id}
-     */
     @PutMapping("/{id}")
     public ResponseEntity<ProductDto> updateProduct(
             @PathVariable Long id,
@@ -81,10 +65,6 @@ public class ProductController {
         return ResponseEntity.ok(updated);
     }
 
-    /**
-     * Видалення товару
-     * DELETE /api/products/{id}
-     */
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteProduct(@PathVariable Long id) {
         productService.deleteProduct(id);
@@ -101,10 +81,6 @@ public class ProductController {
         return ResponseEntity.ok(products);
     }
 
-    /**
-     * Пошук товару по артикулу
-     * GET /api/products/search?article=XXX
-     */
     @GetMapping("/search")
     public ResponseEntity<ProductDto> searchByArticle(@RequestParam String article) {
         var product = ProductDto.from(productService.findByArticle(article));

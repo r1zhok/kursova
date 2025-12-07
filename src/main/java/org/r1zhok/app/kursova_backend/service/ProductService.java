@@ -24,9 +24,7 @@ public class ProductService {
     @Autowired
     private StockSubject stockSubject;
 
-    /**
-     * Створення нового товару
-     */
+
     public Product createProduct(Product product) {
         validateProduct(product);
         Product saved = productRepository.save(product);
@@ -39,24 +37,18 @@ public class ProductService {
         return saved;
     }
 
-    /**
-     * Отримання товару по ID
-     */
+
     public Product getProductById(Long id) {
         return productRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Товар з ID " + id + " не знайдено"));
     }
 
-    /**
-     * Отримання всіх товарів
-     */
+
     public List<Product> getAllProducts() {
         return productRepository.findAll();
     }
 
-    /**
-     * Оновлення товару
-     */
+
     public Product updateProduct(Long id, Product productDetails) {
         Product product = getProductById(id);
 
@@ -83,39 +75,29 @@ public class ProductService {
         return updated;
     }
 
-    /**
-     * Видалення товару
-     */
+
     public void deleteProduct(Long id) {
         Product product = getProductById(id);
         productRepository.delete(product);
     }
 
-    /**
-     * Отримання товарів з низьким запасом
-     */
+
     public List<Product> getLowStockProducts() {
         return productRepository.findLowStockProducts();
     }
 
-    /**
-     * Пошук товару по артикулу
-     */
+
     public Product findByArticle(String article) {
         return productRepository.findByArticle(article)
                 .orElseThrow(() -> new ResourceNotFoundException("Товар з артикулом " + article + " не знайдено"));
     }
 
-    /**
-     * Отримання товарів постачальника
-     */
+
     public List<Product> getProductsBySupplier(Long supplierId) {
         return productRepository.findBySupplier_Id(supplierId);
     }
 
-    /**
-     * Валідація товару
-     */
+
     private void validateProduct(Product product) {
         if (product.getName() == null || product.getName().trim().isEmpty()) {
             throw new IllegalArgumentException("Назва товару не може бути порожньою");

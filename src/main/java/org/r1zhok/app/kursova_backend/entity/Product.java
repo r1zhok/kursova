@@ -27,11 +27,11 @@ public class Product {
     @Column(name = "min_quantity", nullable = false)
     private Integer minQuantity = 10;
 
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "supplier_id", nullable = false)
     private Supplier supplier;
 
-    @OneToMany(mappedBy = "product", cascade = CascadeType.ALL)
+    @OneToMany(mappedBy = "product", cascade = CascadeType.ALL, fetch = FetchType.EAGER)
     private List<ProductMovement> movements = new ArrayList<>();
 
     public Product() {}
