@@ -36,11 +36,12 @@ public class Product {
 
     public Product() {}
 
-    public Product(String name, String article, BigDecimal price, Supplier supplier) {
+    public Product(String name, String article, BigDecimal price, Supplier supplier, Integer quantity) {
         this.name = name;
         this.article = article;
         this.price = price;
         this.supplier = supplier;
+        this.quantity = quantity;
     }
 
     // Business methods

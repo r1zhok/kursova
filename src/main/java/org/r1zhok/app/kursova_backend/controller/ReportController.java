@@ -1,6 +1,7 @@
 package org.r1zhok.app.kursova_backend.controller;
 
 import org.r1zhok.app.kursova_backend.dto.ReportRequestDTO;
+import org.r1zhok.app.kursova_backend.service.ProductService;
 import org.r1zhok.app.kursova_backend.service.ReportBuilder;
 import org.r1zhok.app.kursova_backend.service.WarehouseFacade;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -21,6 +22,9 @@ public class ReportController {
 
     @Autowired
     private WarehouseFacade warehouseFacade;
+
+    @Autowired
+    private ProductService productService;
 
     @Transactional(readOnly = true)
     @GetMapping("/warehouse-status")
@@ -79,5 +83,10 @@ public class ReportController {
 
         ReportBuilder.Report report = builder.build();
         return ResponseEntity.ok(report);
+    }
+
+    @GetMapping("/inventory-value")
+    public double getInventoryValue() {
+        return productService.getInventoryValue();
     }
 }

@@ -323,6 +323,10 @@
                         class="bg-accent text-white p-4 rounded-lg hover:bg-green-600 transition duration-200">
                     Універсальний Звіт (Builder)
                 </button>
+                <button onclick="loadValue()"
+                        class="bg-blue-600 text-white p-4 rounded-lg hover:bg-blue-700 transition duration-200">
+                    Зробити оцінку товарних залишків
+                </button>
             </div>
             <div class="bg-white shadow-lg rounded-lg p-6">
                 <h3 class="text-xl font-medium mb-4 text-gray-800">Результат Звіту</h3>
@@ -1453,8 +1457,7 @@
         let url = `${API_BASE_URL}/reports/${reportType}`;
 
         if (reportType === 'movement-dynamics') {
-            // Тут можна додати запит дат, якщо потрібно для кнопок
-            url += '?start=2024-01-01T00:00:00&end=2024-12-31T23:59:59'; // Example dates
+            url += '?start=2024-01-01T00:00:00&end=2024-12-31T23:59:59';
         }
 
         try {
@@ -1462,7 +1465,22 @@
             if (!response.ok) throw new Error('Помилка генерації звіту: ' + response.statusText);
 
             const report = await response.json();
-            // Красиве відображення JSON звіту
+            outputElement.textContent = JSON.stringify(report, null, 2);
+        } catch (error) {
+            outputElement.textContent = `Помилка: ${error.message}`;
+        }
+    }
+
+    async function loadValue() {
+        const outputElement = document.getElementById('report-output');
+
+        let url = `${API_BASE_URL}/reports/inventory-value`;
+
+        try {
+            const response = await fetch(url);
+            if (!response.ok) throw new Error('Помилка генерації звіту: ' + response.statusText);
+
+            const report = await response.json();
             outputElement.textContent = JSON.stringify(report, null, 2);
         } catch (error) {
             outputElement.textContent = `Помилка: ${error.message}`;
