@@ -33,7 +33,7 @@ public class ProductController {
         Supplier supplier = supplierRepository.findById(dto.getSupplierId())
                 .orElseThrow(() -> new RuntimeException("Постачальник не знайдено"));
 
-        Product product = new Product(dto.getName(), dto.getArticle(), dto.getPrice(), supplier);
+        Product product = new Product(dto.getName(), dto.getArticle(), dto.getPrice(), supplier, dto.getInitialQuantity());
         product.setMinQuantity(dto.getMinQuantity() != null ? dto.getMinQuantity() : 10);
 
         var created = ProductDto.from(warehouseFacade.registerProductWithInitialStock(

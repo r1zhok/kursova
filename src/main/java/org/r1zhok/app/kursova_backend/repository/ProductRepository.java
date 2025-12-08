@@ -16,4 +16,7 @@ public interface ProductRepository extends JpaRepository<Product, Long> {
     List<Product> findLowStockProducts();
 
     List<Product> findBySupplier_Id(Long supplierId);
+
+    @Query("SELECT SUM(p.quantity * p.price) FROM Product p")
+    Double calculateInventoryValue();
 }

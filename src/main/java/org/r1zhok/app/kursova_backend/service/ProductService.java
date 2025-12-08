@@ -97,6 +97,11 @@ public class ProductService {
         return productRepository.findBySupplier_Id(supplierId);
     }
 
+    public double getInventoryValue() {
+        Double value = productRepository.calculateInventoryValue();
+        return value != null ? value : 0.0;
+    }
+
 
     private void validateProduct(Product product) {
         if (product.getName() == null || product.getName().trim().isEmpty()) {
